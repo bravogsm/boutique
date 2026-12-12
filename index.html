@@ -1,9 +1,18 @@
-<html lang="fr">
+<!DOCTYPE html>
+< lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BRAVO GSM</title>
   <style>
+    input {
+  padding: 12px;
+  width: 80%;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  font-size: 16px;
+  margin: 10px 0;
+}
     body { font-family: Arial, sans-serif; background-color: #f2f4f8; text-align: center; padding: 16px; }
     h1 { color: white; background-color: #0a4d8c; padding: 16px; border-radius: 10px; }
     h2 { color: #0a4d8c; }
@@ -21,11 +30,6 @@
   margin: 4px;
   font-size: 16px;
 }
-    .produit img {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-}
   </style>
 </head>
 <body>
@@ -36,6 +40,7 @@
 <button onclick="filtrer('DELL')">Dell</button>
 <button onclick="filtrer('LENOVO')">Lenovo</button>
 <button onclick="filtrer('')">Tous</button>
+<input type="text" id="recherche" placeholder="Rechercher un ordinateur..." oninput="chercher()">
   
  <div class="produit" data-marque="HP">
    <img src="hp.jpg" alt="HP ProBook">
@@ -71,7 +76,7 @@
   <h2>Contact</h2>
 <p>Horaires : lundi à samedi, 8h à 22h</p>
 <a href="tel:+2290156851225">Appeler BRAVO GSM</a>
-<script>
+<script)>
 function filtrer(marque) {
   var fiches = document.querySelectorAll('.produit');
   fiches.forEach(function(f) {
@@ -82,6 +87,16 @@ function filtrer(marque) {
     }
   });
 }
- </script>
-</body>
-</html>
+
+function chercher() {
+  var texte = document.getElementById('recherche').value.toLowerCase();
+  var fiches = document.querySelectorAll('.produit');
+  fiches.forEach(function(f) {
+    if (f.textContent.toLowerCase().includes(texte)) {
+      f.style.display = 'block';
+    } else {
+      f.style.display = 'none';
+    }
+  });
+}
+</script>
